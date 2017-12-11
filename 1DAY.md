@@ -415,6 +415,13 @@ for x in range(5) :
     t.forward(100)
     t.right(144)
 
+# 소용돌이 그리기
+size = 2
+for x in range(20) : 
+    size += 1
+    t.forward(size)
+    t.right(20)
+
 ---- 결과 ----
 0 1 2 3 4 
 1 2 3 
