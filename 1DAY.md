@@ -77,6 +77,7 @@ for i in range(50):
 ### 자료형
 - 변수 선언 시 주소를 참조하는 객체를 만든다. 다른 언어의 경우 타입을 지정하기 때문에 오류가 발생하는 상황도 파이썬은 객체를 만들기 때문에(변수 선언 시 타입을 지정하지 않는다.) 오류가 나지 않는다.
 - Java의 가비지 컬렉터와 Python의 가비지 컬렉터가 동일하다. (돌아가는 방식이 조금 다르다.)
+- 천문학적인 값도 표현이 가능하다. (정수의 최대 사이즈가 없어서 가능)
 
 ```
 t = 9
@@ -284,6 +285,8 @@ print(numOfApple // size + (0 if numOfApple%size==0 else 1))
 ```
 
 ### 함수
+- import를 코드 중간에 선언해도 가능하다.
+
 ```
 from math import sqrt # 외부에서 만들어놓은 클래스 OR 함수 OR 메소드 사용할 수 있도록 선언
 
@@ -384,13 +387,45 @@ for x in [3,5,6,8,9] :
     print(x, end = " ")     # 3 5 6 8 9 
 print()
 
+for x in range(10, -1, -2) :    # range(시작값, 목표값, 증가값)
+    print(x, end = " ")     # 10 8 6 4 2 0 
+
+sum = 0
+for x in range(10) : 
+    sum += x # sum = sum + x
+print(sum)
+print()
+
+for x in range(10) :
+    if x%2 == 0 :
+        print(x, end=" ")
+print()
+
+multi=1
+for x in range(1, 110) :
+    multi = multi * x 
+print(multi)
+print()
+
+# 별 그리기
+import turtle
+t = turtle.Pen()
+
+for x in range(5) : 
+    t.forward(100)
+    t.right(144)
+
 ---- 결과 ----
 0 1 2 3 4 
 1 2 3 
 0 2 4 6 8 
 a,b,c,d,e,f,g,h,i,j,k,
 3 5 6 8 9 
+10 8 6 4 2 0 
+45
 
+0 2 4 6 8 
+144385958320249358220488210246279753379312820313396029159834075622223337844983482099636001195615259277084033387619818092804737714758384244334160217374720000000000000000000000000
 ```
 
  
