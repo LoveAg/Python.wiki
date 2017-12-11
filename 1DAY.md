@@ -70,6 +70,10 @@ for i in range(50):
 ```
 
 ## 파이썬 변수와 표현식
+- 문장 끝에 세미콜론 같은 것이 없다.
+- 블럭이 이어진다는 표시로 : 을 넣어준다. 
+- tab을 이용하여 동일한 레벨로 들여쓰기를 잘 해야 한다. (스페이스나 다른 값으로 할 경우 오류 발생한다.)
+
 ### 자료형
 - 변수 선언 시 주소를 참조하는 객체를 만든다. 다른 언어의 경우 타입을 지정하기 때문에 오류가 발생하는 상황도 파이썬은 객체를 만들기 때문에(변수 선언 시 타입을 지정하지 않는다.) 오류가 나지 않는다.
 - Java의 가비지 컬렉터와 Python의 가비지 컬렉터가 동일하다. (돌아가는 방식이 조금 다르다.)
@@ -304,5 +308,89 @@ print("당신의 10년후 나이는",int(age)+10,"입니다.")
 입력한 값은 Rachel 입니다.
 나이를 입력해주세요.36
 당신의 10년후 나이는 46 입니다.
+
+print(True)
+print(True + 0)  # True : 1 False : 0
+print("사과" * 1)
+print("사과" * True)
+# 사용자의 입력을 받아서 짝수이면 짝수입니다.
+num = input("숫자를 입력하세요.")
+#print("짝수입니다." if int(num) % 2 == 0 else "홀수입니다.")
+s = int(num)
+print((s%2==0)*"짝수입니다.")
 ```
 
+### 조건문
+- 파이썬에서 흐름제어 : 삼항연산자, if~else (switch~case 가 없다.)
+#### 삼항연산자
+```
+print( 참 실행문 if 조건식 else 거짓 실행문)
+```
+#### if문
+```
+if 조건식 : # : 다음에 블럭이 시작된다는 의미
+    참 일 때 실행문
+else :
+    거짓일 때 실행문
+
+if condition :
+    execute
+elif condition : 
+    execute
+else :
+    execute
+```
+
+```
+num = 8
+# if (num // 10) >= 1 : 
+if 0<=num<10 :
+    print("두자리수")
+else : 
+    print("한자리수")
+```
+
+### 반복문
+- for, while (do~while이 없다.)
+```
+for 변수 in range(반복코드) : 
+    실행문
+# range(5) = 발생기, (0, 1, 2, 3, 4)
+```
+
+```
+for x in range(5) :
+    print(1, end = " ")            # 1 1 1 1 1
+print()
+
+for x in range(5) :   # 0부터 5까지(미포함)
+    print(x, end = " ")            # 0 1 2 3 4
+print()
+    
+for x in range(1, 4) :  # 1부터 4까지(미포함)
+    print(x, end = " ")            # 1 2 3
+print()
+
+for x in range(0, 10, 2) :  # 0부터 10(미포함)까지 2만큼씩 증가
+    # print(x)            # 0 2 4 6 8
+    print(x, end = " ")     # 출력한 후 줄 바꿈
+print()
+
+for x in "abcdefghijk" :
+    print(x, end = ",")     # a,b,c,d,e,f,g,h,i,j,k,
+print()
+
+for x in [3,5,6,8,9] :
+    print(x, end = " ")     # 3 5 6 8 9 
+print()
+
+---- 결과 ----
+0 1 2 3 4 
+1 2 3 
+0 2 4 6 8 
+a,b,c,d,e,f,g,h,i,j,k,
+3 5 6 8 9 
+
+```
+
+ 
